@@ -9,6 +9,13 @@
 }
 
 @media (max-width: 1050px) {
+    nav {
+        .nav-links {
+            li:nth-child(4) a {
+                display: none;
+            } 
+        }
+    }
     #services .container .grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
