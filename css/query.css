@@ -51,6 +51,9 @@
             }
         }
     }
+    #services .btn-primary {
+        margin: 0 auto;
+    }
     #hero {
         .hero-actions {
             flex-direction: column;
