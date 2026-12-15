@@ -51,6 +51,12 @@
             }
         }
     }
+    #hero {
+        .hero-actions {
+            flex-direction: column;
+            margin-right: auto;
+        }
+    }
 }
 
 @media (max-width: 652px) {
