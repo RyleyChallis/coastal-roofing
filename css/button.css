@@ -1,0 +1,32 @@
+.btn-primary {
+    background-color: var(--golden);
+    color: var(--black);
+    border-radius: 4px;
+    
+    padding: 16px 24px;
+    display: block;
+    transition: filter 0.2s ease;
+    
+    &:hover {
+        filter: brightness(80%);
+    }
+}
+
+.btn-secondary {
+    color: var(--text);
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+#services .btn-primary {
+    margin: 50px auto 50px 0;
+}
+
+#quote button {
+    border: none;
+    cursor: pointer;
+}
