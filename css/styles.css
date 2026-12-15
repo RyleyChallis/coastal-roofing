@@ -115,7 +115,7 @@ h4 { font-size: var(--fs-h4); }
 
 #hero {
     background-color: var(--black);
-    min-height: 90vh;
+    min-height: 100vh;
 
     display: flex;
     flex-direction: column;
