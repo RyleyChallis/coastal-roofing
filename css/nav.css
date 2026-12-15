@@ -38,7 +38,7 @@
 
 nav {
     display: flex;
-    background-color: transparent;
+    background-color: var(--black);
     width: 100%;
     min-height: 8vh;
     padding: 0 2rem;
@@ -52,7 +52,6 @@ nav {
         background-color: var(--main-blue);
         border-bottom: 1px solid rgba(255, 255, 255, 0.09);
         position: fixed;
-        top: 0;
     }
 
     .nav-logo {
