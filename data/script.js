@@ -9,6 +9,49 @@ function updateNavbar() {
 window.addEventListener('scroll', updateNavbar, { passive: true });
 window.addEventListener('DOMContentLoaded', updateNavbar);
 
+const sidebar = document.getElementById('sidebar');
+const menuToggle = document.getElementById('open-btn');
+const sidebarLinks = sidebar.querySelectorAll('.sidebar-links a');
+
+function openSidebar() {
+  sidebar.classList.add('is-open');
+  document.body.style.overflow = 'hidden';
+  if (menuToggle) menuToggle.setAttribute('aria-expanded', 'true');
+}
+
+function closeSidebar() {
+  sidebar.classList.remove('is-open');
+  document.body.style.overflow = '';
+  if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+}
+
+if (menuToggle) {
+  menuToggle.addEventListener('click', () => {
+    const isOpen = sidebar.classList.contains('is-open');
+    isOpen ? closeSidebar() : openSidebar();
+  });
+}
+
+sidebarLinks.forEach((link) => {
+  link.addEventListener('click', closeSidebar);
+});
+
+document.addEventListener('click', (e) => {
+  if (
+    sidebar.classList.contains('is-open') &&
+    !sidebar.contains(e.target) &&
+    (!menuToggle || !menuToggle.contains(e.target))
+  ) {
+    closeSidebar();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && sidebar.classList.contains('is-open')) {
+    closeSidebar();
+  }
+});
+
 const contactForm = document.getElementById('contact-form');
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwelk0UWZmMhg8sV1eDkKOI0PeLPYPPeJsLNu9VChMce5kVj15nFDUcgpNcoZX5SW7d/exec';
 

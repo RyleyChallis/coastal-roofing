@@ -9,13 +9,6 @@
 }
 
 @media (max-width: 1050px) {
-    nav {
-        .nav-links {
-            li:nth-child(4) a {
-                display: none;
-            } 
-        }
-    }
     #services .container .grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
@@ -27,12 +20,24 @@
 }
 
 @media (min-width: 768px) {
-    .nav-links button {
-        display: none;
+    nav {
+        justify-content: flex-start;
+
+        button {
+            display: none;
+        }
     }
 }
 
 @media (max-width: 768px) {
+    nav {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+
+        button {
+            justify-self: start;
+        }
+    }
     .nav-links a {
         display: none;
     }
@@ -58,6 +63,11 @@
         .hero-actions {
             flex-direction: column;
             margin-right: auto;
+
+            .btn-secondary {
+                margin-right: auto;
+                padding-left: 24px;
+            }
         }
     }
 }
