@@ -82,6 +82,10 @@ ul {
     padding: 0;
 }
 
+::placeholder {
+    font-family: var(--ff-body);
+}
+
 p,
 li,
 a,
