@@ -9,6 +9,14 @@ html, body {
     background-color: var(--grey);
 }
 
+html.no-scroll,
+html.no-scroll body,
+body.no-scroll {
+  overflow: hidden;
+  height: 100%;
+  touch-action: none;
+}
+
 :root {
     --main-blue: #0F172A;
     --sec-blue: #132030;

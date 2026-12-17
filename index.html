@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="css/query.css">
 </head>
 <body>
+    <div id="sidebar-overlay"></div>
     <div id="pitch">
         <div class="marquee-content">
             <p><b>Rain getting in?</b> We fix leaks, damp patches and blocked gutters across Sussex.</p>
@@ -27,12 +28,19 @@
         </div>
     </div>
     <header>
-        <div id="sidebar">
+        <div id="sidebar" aria-hidden="true">
+            <div class="sidebar-header">
+                <a class="sidebar-logo" href="">
+                <img src="assets/brand.webp" alt="Coastal Roofing Solutions brand">
+                </a>
+                <button type="button" id="close-btn" aria-label="Close menu">&times;</button>
+            </div>
+
             <ul class="sidebar-links">
                 <li><a href="#services">Services</a></li>
                 <li><a href="#showcase">Recent Projects</a></li>
                 <li><a href="#choose">Why Choose Us</a></li>
-                <li><a href="#quote">Request a Quote</a></li>
+                <li><a href="#quote" class="sidebar-cta">Request a Quote</a></li>
             </ul>
         </div>
         <nav id="navbar">

@@ -19,20 +19,19 @@
     }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 993px) {
     nav {
-        justify-content: flex-start;
-
         button {
             display: none;
         }
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 992px) {
     nav {
         display: grid;
         grid-template-columns: 1fr auto 1fr;
+        justify-content: flex-start;
 
         button {
             justify-self: start;
@@ -41,6 +40,9 @@
     .nav-links a {
         display: none;
     }
+}
+
+@media (max-width: 768px) {
     #showcase,
     #choose,
     #quote {

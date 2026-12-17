@@ -9,45 +9,35 @@ function updateNavbar() {
 window.addEventListener('scroll', updateNavbar, { passive: true });
 window.addEventListener('DOMContentLoaded', updateNavbar);
 
+const openBtn = document.getElementById('open-btn');
+const closeBtn = document.getElementById('close-btn');
 const sidebar = document.getElementById('sidebar');
-const menuToggle = document.getElementById('open-btn');
-const sidebarLinks = sidebar.querySelectorAll('.sidebar-links a');
+const overlay = document.getElementById('sidebar-overlay');
+const sidebarLinks = document.querySelectorAll('.sidebar-links a');
 
 function openSidebar() {
-  sidebar.classList.add('is-open');
-  document.body.style.overflow = 'hidden';
-  if (menuToggle) menuToggle.setAttribute('aria-expanded', 'true');
+  sidebar.classList.add('active');
+  overlay.classList.add('active');
+  document.documentElement.classList.add('no-scroll');
+  document.body.classList.add('no-scroll');
+  sidebar.setAttribute('aria-hidden', 'false');
 }
 
 function closeSidebar() {
-  sidebar.classList.remove('is-open');
-  document.body.style.overflow = '';
-  if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+  sidebar.classList.remove('active');
+  overlay.classList.remove('active');
+  document.documentElement.classList.remove('no-scroll');
+  document.body.classList.remove('no-scroll');
+  sidebar.setAttribute('aria-hidden', 'true');
 }
 
-if (menuToggle) {
-  menuToggle.addEventListener('click', () => {
-    const isOpen = sidebar.classList.contains('is-open');
-    isOpen ? closeSidebar() : openSidebar();
-  });
-}
-
-sidebarLinks.forEach((link) => {
-  link.addEventListener('click', closeSidebar);
-});
-
-document.addEventListener('click', (e) => {
-  if (
-    sidebar.classList.contains('is-open') &&
-    !sidebar.contains(e.target) &&
-    (!menuToggle || !menuToggle.contains(e.target))
-  ) {
-    closeSidebar();
-  }
-});
+openBtn?.addEventListener('click', openSidebar);
+closeBtn?.addEventListener('click', closeSidebar);
+overlay?.addEventListener('click', closeSidebar);
+sidebarLinks.forEach(link => link.addEventListener('click', closeSidebar));
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && sidebar.classList.contains('is-open')) {
+  if (e.key === 'Escape' && sidebar.classList.contains('active')) {
     closeSidebar();
   }
 });
